@@ -1,4 +1,7 @@
-﻿using System;
+﻿//Cameron Webb - IS413 - Mission 3 Assignment
+//FootItem.cs
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 

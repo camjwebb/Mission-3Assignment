@@ -1,7 +1,11 @@
-﻿using Mission_3Assignment;
+﻿//Cameron Webb - IS413 - Mission 3 Assignment
+//Program.cs
+
+using Mission_3Assignment;
 using System;
 using System.Diagnostics.Metrics;
 
+//Initialize all variables
 int selection;
 string name;
 string category;
@@ -11,8 +15,7 @@ bool loopVariable = true;
 string input;
 List<FoodItem> foodList = new List<FoodItem>();
 
-
-
+//Main loop for program
 while (loopVariable)
 {
     Console.WriteLine("\nWelcome to your FoodItem list! Please select one of the following options by their corresponding number: ");
@@ -22,8 +25,10 @@ while (loopVariable)
     Console.WriteLine("4. Exit the Program");
     input = Console.ReadLine();
 
+    //Check for valid input
     if (int.TryParse(input, out selection) && selection >= 1 && selection <= 4)
     {
+        //Add Food Item
         if (selection == 1)
         {
             bool loopVariable2 = true;
@@ -38,7 +43,7 @@ while (loopVariable)
             {
                 Console.WriteLine("What is the quantity of this food? (please format as a whole number)");
                 string input2 = Console.ReadLine();
-                if (int.TryParse(input2, out quantity) && quantity >= 0)
+                if (int.TryParse(input2, out quantity) && quantity >= 0) //Added check to prevent negative quantities and not quantities
                 {
                     loopVariable2 = false;
                 }
@@ -52,7 +57,7 @@ while (loopVariable)
             {
                 Console.WriteLine("What is the expiration date? (please format with slashes like this MM/DD/YYYY)");
                 string input3 = Console.ReadLine();
-                if (DateTime.TryParse(input3, out expirationDate) && expirationDate >= DateTime.Today)
+                if (DateTime.TryParse(input3, out expirationDate) && expirationDate >= DateTime.Today) //Added check to prevent past dates and not dates
                 {
                     loopVariable3 = false;
                 }
@@ -66,11 +71,12 @@ while (loopVariable)
             foodList.Add(food);
         }
 
+        //Delete Food Item
         if (selection == 2)
         {
             Console.WriteLine("\nWrite the name of the food item you would like to delete.");
             string nameToDelete = Console.ReadLine();
-            FoodItem itemToDelete = foodList.Find(f => f.name.Equals(nameToDelete, StringComparison.OrdinalIgnoreCase));
+            FoodItem itemToDelete = foodList.Find(f => f.name.Equals(nameToDelete, StringComparison.OrdinalIgnoreCase)); //Ignore case when searching for item to delete
             if (itemToDelete != null)
             {
                 foodList.Remove(itemToDelete);
@@ -83,6 +89,7 @@ while (loopVariable)
 
         }
 
+        //Print Food Item List
         if (selection == 3)
         {
             Console.WriteLine("\nList of Current Food Items: ");
@@ -92,6 +99,7 @@ while (loopVariable)
             }
         }
 
+        //Exit Program
         if (selection == 4)
         {
             loopVariable = false;
